@@ -1,0 +1,41 @@
+# Dependencies
+node_modules/
+
+# Secrets / local env (never commit)
+.env
+.env.local
+.env.*
+!.env.example
+!.env.voicestudio.example
+!avatar/.env.voicestudio.example
+.env.voicestudio
+avatar/.env.voicestudio
+
+# Agent SDK local state
+.agent-serve/
+memory/
+.engram/
+
+# OS / editor
+.DS_Store
+Thumbs.db
+*.swp
+.idea/
+.vscode/
+*.log
+
+# Build / coverage / caches
+dist/
+build/
+coverage/
+.cache/
+tmp/
+temp/
+
+# Local audio / TTS scratch (not the VRM model)
+*.wav
+*.mp3
+/tmp/
+
+# Docker / VoiceStudio host data stays outside this repo
+# (named volume omnivoice-data; do not bind-mount into the tree)

@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Ellen — VTuber</title>
+    <link rel="stylesheet" href="./styles.css" />
+    <script type="importmap">
+      {
+        "imports": {
+          "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js",
+          "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/",
+          "@pixiv/three-vrm": "https://cdn.jsdelivr.net/npm/@pixiv/three-vrm@3.3.5/lib/three-vrm.module.min.js"
+        }
+      }
+    </script>
+  </head>
+  <body>
+    <main class="stage">
+      <div class="glow" aria-hidden="true"></div>
+
+      <section class="avatar-panel" aria-label="Avatar Ellen VTuber">
+        <div id="viewport" class="viewport" data-state="idle">
+          <div id="vrm-root" class="vrm-root" aria-hidden="true"></div>
+          <p class="brand">Ellen</p>
+          <p id="modelStatus" class="model-status">Cargando ellen-vibe.vrm…</p>
+        </div>
+        <p id="status" class="status">Lista · VRM + STT/TTS · lip-sync</p>
+        <p id="subtitle" class="subtitle" aria-live="polite"></p>
+      </section>
+
+      <section class="controls" aria-label="Controles">
+        <label class="field">
+          <span>URL del agente (same-origin vía proxy)</span>
+          <input id="baseUrl" type="url" value="" autocomplete="off" />
+        </label>
+        <label class="field row">
+          <span>Idioma STT</span>
+          <select id="lang">
+            <option value="es-ES" selected>es-ES</option>
+            <option value="en-US">en-US</option>
+          </select>
+          <label class="check">
+            <input id="autoSpeak" type="checkbox" checked />
+            TTS automático
+          </label>
+        </label>
+        <label class="field">
+          <span>Mensaje</span>
+          <textarea
+            id="message"
+            rows="3"
+            placeholder="Pregunta a Ellen por un PR o un plan de tests…"
+          ></textarea>
+        </label>
+        <div class="actions">
+          <button id="send" type="button">Enviar</button>
+          <button id="mic" type="button" class="secondary">Micrófono</button>
+          <button id="speak" type="button" class="secondary">Repetir voz</button>
+          <button id="stop" type="button" class="ghost">Parar</button>
+        </div>
+        <pre id="log" class="log" aria-live="polite"></pre>
+        <p class="license-hint">
+          Modelo: ellen-vibe.vrm (CC0 base + restyle Lab; no ZZZ IP). Ver
+          <a href="./models/LICENSE.md">models/LICENSE.md</a>
+        </p>
+      </section>
+    </main>
+    <script type="module" src="./app.js"></script>
+  </body>
+</html>
